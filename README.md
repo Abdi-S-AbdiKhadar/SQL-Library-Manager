@@ -3,9 +3,17 @@
 
 ## Project Description
 
-An application for local library to help them manage their collection of books. The librarian has been using a simple SQLite database and has been entering data manually. This application will provide a more intuitive way to manage the library's collection of books.
+An application for local library to help them manage their collection of books. 
 
 ## Tools Used:
+
+JavaScript, 
+Node.js, 
+Express, 
+Pug, 
+SQLite and the SQL ORM Sequelize
+
+## Project Set up:
     
 - initialized the basic structure for your Express project
     -> npx express-generator --view=pug
@@ -27,7 +35,7 @@ An application for local library to help them manage their collection of books. 
     -> npx sequelize init 
 
 ## Project Features:
-> 
+> An application for local library to help them manage their collection of books. The librarian has been using a simple SQLite database and has been entering data manually. This application will provide a more intuitive way to manage the library's collection of books.
 
 
 *Author*
