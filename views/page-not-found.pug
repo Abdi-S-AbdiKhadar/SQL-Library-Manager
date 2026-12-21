@@ -1,11 +1,8 @@
-doctype html
-html
-  head
-    title #{err.status}
-    link(rel="stylesheet", href="../public/stylesheets/style.css")
-  body
-    h1 Page Not Found
-    p #{err.message}.
-    br
-    p
-      a.button(href="all_books.html") Home
+extends layout
+
+block content
+  h1 Page Not Found
+  h2 #{err.message}.
+  br
+  p
+    a.button(href="/books") Home
