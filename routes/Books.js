@@ -75,10 +75,38 @@ router.get('/books/:id', asyncHandler(async (req, res) => {
 router.post('/books/:id', asyncHandler(async (req, res) => {
   const book = await Book.findByPk(req.params.id);
   const { title, author, genre, year } = req.body;
-  await book.update({title, author, genre, year });
+
+  try {
+     await book.update({title, author, genre, year });
+     res.redirect('/books')
+   
+  } catch (error) {
+     if (error.name === "SequelizeValidationError") {
+
+      const errors = {};
+
+      error.errors.forEach(err => {
+        errors[err.path] = err.message;
+      });
+      
+      return res.render('update-book', {
+        title: "Update Book",
+        book: req.body,
+        errors: errors
+      }); 
+    }
+    throw error;
+  }
+ 
+
+
+
+
+  // await book.update({title, author, genre, year });
   
-  res.redirect('/books')
+  // res.redirect('/books')
 }));
+
 
 /* Delete record from Book from the Database */
 router.post('/books/:id/delete', asyncHandler(async (req, res) => {
